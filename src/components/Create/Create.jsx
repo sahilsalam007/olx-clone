@@ -5,10 +5,10 @@ import { db } from "../../firebase/config";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../store/Context";
-import {toast} from 'react-toastify'
+import { toast } from "react-toastify";
 
 const Create = () => {
-const {user} = useContext(AuthContext)
+  const { user } = useContext(AuthContext);
 
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
@@ -30,13 +30,14 @@ const {user} = useContext(AuthContext)
 
     try {
       const response = await fetch(
-        `https://api.cloudinary.com/v1_1/dgydsjo7g/image/upload`,
+        `https://api.cloudinary.com/v1_1/dhivgysvs/image/upload`,
         {
           method: "POST",
           body: formData,
-        }
+        },
       );
       const data = await response.json();
+      console.log(data)
       if (data.secure_url) {
         return data.secure_url;
       } else {
@@ -49,7 +50,7 @@ const {user} = useContext(AuthContext)
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); 
+    e.preventDefault();
     console.log("Submitting form");
 
     if (!image) {
@@ -63,7 +64,7 @@ const {user} = useContext(AuthContext)
       console.log("Image URL:", imageUrl);
       if (!imageUrl) {
         toast.error("Image upload failed. Please try again.");
-        setIsSubmitting(false); 
+        setIsSubmitting(false);
         return;
       }
 
@@ -73,7 +74,7 @@ const {user} = useContext(AuthContext)
         category,
         price,
         imageUrl,
-        userId:user.uid,
+        userId: user.uid,
         createdAt: serverTimestamp(),
       });
       toast.success("Product added successfully");
